@@ -1,0 +1,6 @@
+{
+  "name": "IRON HUB",
+  "description": "IRON HUB - Premium fitness center and performance lab featuring adaptive classes, personal training, metric calculators, and the SCIVERSE Fitness AI coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

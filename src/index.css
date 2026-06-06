@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
+
+/* Selection style */
+::selection {
+  background-color: #ea580c;
+  color: #ffffff;
+}
+
+/* Base resets */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Beautiful custom mesh gradient featuring Electric Blue, Purple Neon, and Gold ambient lights */
+.iron-hub-web-mesh-bg {
+  background-color: #06050a; /* base deep luxurious dark */
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(0, 229, 255, 0.24) 0px, transparent 50%),  /* Electric Blue Lighting */
+    radial-gradient(at 90% 10%, rgba(213, 0, 249, 0.24) 0px, transparent 50%),  /* Purple Neon Lighting */
+    radial-gradient(at 50% 80%, rgba(255, 180, 0, 0.16) 0px, transparent 55%),  /* Gold Lighting */
+    radial-gradient(at 80% 90%, rgba(0, 102, 255, 0.16) 0px, transparent 50%),  /* Electric Blue Lighting depth */
+    radial-gradient(at 20% 80%, rgba(157, 0, 255, 0.16) 0px, transparent 50%);  /* Purple Neon Lighting depth */
+  background-attachment: fixed;
+}
+
+.iron-hub-web-mesh-bg-dark {
+  background-color: #06050a;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(0, 229, 255, 0.24) 0px, transparent 50%),  /* Electric Blue Lighting */
+    radial-gradient(at 90% 10%, rgba(213, 0, 249, 0.24) 0px, transparent 50%),  /* Purple Neon Lighting */
+    radial-gradient(at 50% 80%, rgba(255, 180, 0, 0.16) 0px, transparent 55%),  /* Gold Lighting */
+    radial-gradient(at 80% 90%, rgba(0, 102, 255, 0.16) 0px, transparent 50%),  /* Electric Blue Lighting depth */
+    radial-gradient(at 20% 80%, rgba(157, 0, 255, 0.16) 0px, transparent 50%);  /* Purple Neon Lighting depth */
+  background-attachment: fixed;
+}
+
+/* 3D Perspective and Floating Custom Utility Classes for Luxury Depth */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes float-3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(1.5deg) rotateY(-1.5deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d 6s ease-in-out infinite;
+}
+
+@keyframes float-3d-delayed {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotateX(-1.5deg) rotateY(1.5deg);
+  }
+}
+
+.animate-float-3d-delayed {
+  animation: float-3d-delayed 7s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.1), 0 0 30px rgba(213, 0, 249, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.25), 0 0 45px rgba(213, 0, 249, 0.15);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+
