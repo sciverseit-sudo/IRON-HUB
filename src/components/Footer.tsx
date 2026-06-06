@@ -202,16 +202,16 @@ export default function Footer({ setActiveTab }: FooterProps) {
         </div>
       </div>
 
-      {/* 3. Floating Absolute WhatsApp Contact Help Button */}
+      {/* 3. Floating Absolute WhatsApp Contact Help Button - Compact Circle on Mobile, Full Pill on Laptop */}
       <div className="fixed bottom-6 right-6 z-90">
         <button
           onClick={handleSupportClick}
-          className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3 rounded-full shadow-2xl transition-all hover:scale-103 cursor-pointer"
+          className="flex h-12 w-12 md:h-auto md:w-auto items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold p-0 md:px-4 md:py-3 rounded-full shadow-2xl transition-all hover:scale-103 cursor-pointer shrink-0"
           title="Direct WhatsApp Support Desk"
           id="btn-whatsapp-floating"
         >
           <MessageSquareText className="h-5 w-5 animate-pulse" />
-          <span className="text-xs tracking-wide">Trainer Chat Hotline</span>
+          <span className="hidden md:block text-xs font-black tracking-wide whitespace-nowrap">Trainer Chat Hotline</span>
         </button>
       </div>
 

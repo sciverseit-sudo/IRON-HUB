@@ -432,34 +432,31 @@ Based on this scientific metric update, please construct a highly tailored human
 
   return (
     <>
-      {/* Floating Trigger Badge Element at Bottom-Left side (bam pashe) */}
+      {/* Floating Trigger Badge Element at Bottom-Left side (bam pashe) - Compact Circle on Mobile, Full Pill on Laptop */}
       <div className="fixed bottom-6 left-6 z-90">
         <button
           onClick={handleOpenChat}
-          className="relative flex items-center gap-3 px-4 py-3 rounded-2xl bg-zinc-950 border-2 border-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.45)] hover:shadow-[0_0_30px_rgba(59,130,246,0.65)] text-white hover:scale-105 active:scale-95 duration-250 cursor-pointer group select-none"
+          className="relative flex h-12 w-12 md:h-auto md:w-auto items-center justify-center gap-3 p-0 md:px-4 md:py-3.5 rounded-full md:rounded-2xl bg-zinc-950 border-2 border-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.45)] hover:shadow-[0_0_30px_rgba(59,130,246,0.65)] text-white hover:scale-105 active:scale-95 duration-200 cursor-pointer group select-none"
           id="btn-trigger-ai-chat"
           title="Chat With Your Coach"
         >
           {/* Small glowing accent circle */}
-          <span className="absolute -top-1 -left-1 flex h-3 w-3 items-center justify-center rounded-full bg-blue-500 font-mono text-[8px] font-black text-white shadow-[0_0_8px_rgba(59,130,246,0.8)]">
+          <span className="absolute -top-1 -left-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 font-mono text-[8px] font-black text-white shadow-[0_0_8px_rgba(59,130,246,0.8)]">
             AI
           </span>
           
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600/20 text-blue-400 group-hover:bg-blue-600/30 transition-all">
-            <MessageSquare className="h-5 w-5" />
+          <div className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded-full md:rounded-xl bg-blue-600/20 text-blue-400 group-hover:bg-blue-600/30 transition-all shrink-0">
+            <MessageSquare className="h-4.5 w-4.5 md:h-5 md:w-5" />
           </div>
           
-          <div className="text-left">
-            <span className="block text-[8px] font-extrabold text-blue-400 font-mono tracking-widest uppercase mb-0.5">
-              SCIVERSE LABS
-            </span>
-            <span className="block text-2xs md:text-sm font-black uppercase tracking-wider text-zinc-100 group-hover:text-white">
+          <div className="hidden md:block text-left pr-1">
+            <span className="block text-2xs md:text-xs font-black uppercase tracking-wider text-zinc-100 group-hover:text-white whitespace-nowrap">
               Chat With Your Coach
             </span>
           </div>
-
+ 
           {/* Glowing pulse rings */}
-          <span className="absolute inset-0 rounded-2xl border-2 border-blue-400/45 animate-pulse -z-10" />
+          <span className="absolute inset-0 rounded-full md:rounded-2xl border-2 border-blue-400/45 animate-pulse -z-10" />
         </button>
       </div>
 

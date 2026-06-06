@@ -60,6 +60,18 @@ body {
   background-attachment: fixed;
 }
 
+/* When the dark class is active on document root */
+.dark .iron-hub-web-mesh-bg {
+  background-color: #06050a;
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(0, 229, 255, 0.24) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(213, 0, 249, 0.24) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(255, 180, 0, 0.16) 0px, transparent 55%),
+    radial-gradient(at 80% 90%, rgba(0, 102, 255, 0.16) 0px, transparent 50%),
+    radial-gradient(at 20% 80%, rgba(157, 0, 255, 0.16) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
 .iron-hub-web-mesh-bg-dark {
   background-color: #06050a;
   background-image: 

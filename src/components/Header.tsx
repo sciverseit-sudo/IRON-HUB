@@ -16,15 +16,16 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
-  // Initialize theme from local storage or system preference
+  // Initialize theme from local storage or system preference - defaulting to dark mode
   useEffect(() => {
     const savedTheme = localStorage.getItem("pulsefit-theme");
-    if (savedTheme === "dark") {
-      setIsDarkMode(true);
-      document.documentElement.classList.add("dark");
-    } else {
+    if (savedTheme === "light") {
       setIsDarkMode(false);
       document.documentElement.classList.remove("dark");
+    } else {
+      // Set to dark by default if not set or if saved as dark
+      setIsDarkMode(true);
+      document.documentElement.classList.add("dark");
     }
   }, []);
 
@@ -42,13 +43,13 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
 
   const navItems = [
     { id: "home", label: "Home" },
-    { id: "about", label: "About Us" },
     { id: "classes", label: "Classes & Programs" },
     { id: "shop", label: "Shop" },
     { id: "plans", label: "Plans" },
     { id: "trainers", label: "Trainers" },
     { id: "gallery", label: "Gallery" },
     { id: "blog", label: "Blog" },
+    { id: "about", label: "About Us" },
     { id: "contact", label: "Contact Us" },
   ];
 
@@ -95,10 +96,10 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
                 key={item.id}
                 id={`nav-${item.id}`}
                 onClick={() => handleNavItemClick(item.id)}
-                className={`px-3 py-2 text-sm font-semibold rounded-lg transition-all duration-200 cursor-pointer ${
+                className={`px-3 py-2 text-sm font-black rounded-lg transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-zinc-100 text-orange-650 dark:bg-zinc-900 dark:text-orange-500"
-                    : "text-zinc-650 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
+                    ? "bg-orange-500 text-white dark:bg-orange-600 dark:text-white shadow-md shadow-orange-600/20"
+                    : "text-zinc-900 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 dark:hover:text-white"
                 }`}
               >
                 {item.label}
@@ -112,7 +113,7 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
           {/* Theme Toggle */}
           <button
             onClick={toggleDarkMode}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900 text-zinc-650 dark:text-zinc-300 transition-all cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-300 transition-all cursor-pointer"
             title="Toggle theme mode"
             id="btn-theme-toggle"
           >
@@ -131,7 +132,7 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 xl:hidden dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-650 dark:text-zinc-305 cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 xl:hidden dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-300 cursor-pointer"
             id="btn-mobile-menu-toggle"
           >
             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -157,10 +158,10 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
                     key={item.id}
                     id={`mobile-nav-${item.id}`}
                     onClick={() => handleNavItemClick(item.id)}
-                    className={`block w-full text-left px-4 py-3 text-base font-semibold rounded-xl transition-all cursor-pointer ${
+                    className={`block w-full text-left px-4 py-3 text-base font-bold rounded-xl transition-all cursor-pointer ${
                       isActive
-                        ? "bg-orange-50 text-orange-600 dark:bg-zinc-900 dark:text-orange-500"
-                        : "text-zinc-650 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/50 dark:hover:text-white"
+                        ? "bg-orange-500/10 text-orange-600 dark:bg-zinc-900 dark:text-orange-500"
+                        : "text-zinc-900 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900/50 dark:hover:text-white"
                     }`}
                   >
                     {item.label}

@@ -24,7 +24,6 @@ import Footer from "./components/Footer";
 import BookingModal from "./components/BookingModal";
 import RegisterModal from "./components/RegisterModal";
 import AiChatbot from "./components/AiChatbot";
-import SupabasePanel from "./components/SupabasePanel";
 
 // Data & Types
 import { PRICING_PLANS, TRAINERS, CLASS_PROGRAMS, BLOG_POSTS, TESTIMONIALS } from "./data";
@@ -32,7 +31,6 @@ import { ClassProgram, PricingPlan } from "./types";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>("home");
-  const [isSupabaseOpen, setIsSupabaseOpen] = useState<boolean>(false);
 
   // Booking states
   const [bookingClass, setBookingClass] = useState<ClassProgram | null>(null);
@@ -434,21 +432,6 @@ export default function App() {
           }}
         />
       )}
-
-      {isSupabaseOpen && (
-        <SupabasePanel onClose={() => setIsSupabaseOpen(false)} />
-      )}
-
-      {/* Floating Supabase Control Launcher */}
-      <div className="fixed bottom-4 left-4 z-40">
-        <button
-          onClick={() => setIsSupabaseOpen(true)}
-          className="flex h-11 items-center gap-2 rounded-full bg-zinc-950 border border-cyan-400 p-3.5 text-cyan-400 shadow-2xl cursor-pointer hover:bg-zinc-900 duration-200 hover:scale-105 group font-mono text-xs font-black uppercase tracking-wider select-none shadow-cyan-500/10"
-        >
-          <Database className="h-4 w-4 text-cyan-400 group-hover:rotate-12 duration-200" />
-          <span>Supabase Console</span>
-        </button>
-      </div>
 
       {/* Footer containing FAQs collapsible components */}
       <Footer setActiveTab={setActiveTab} />

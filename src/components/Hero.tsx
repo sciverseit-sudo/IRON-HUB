@@ -91,7 +91,7 @@ export default function Hero({ onJoinClick, onTrialClick }: HeroProps) {
               animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
               whileHover={{ rotateY: 12, rotateX: -8, scale: 1.03, z: 30 }}
               transition={{ type: "spring", stiffness: 180, damping: 15 }}
-              className="text-6xl sm:text-8xl md:text-9xl lg:text-10xl font-display font-black tracking-tight uppercase leading-none italic text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.65)] cursor-pointer select-none"
+              className="text-4xl xs:text-5xl sm:text-7xl md:text-9xl lg:text-10xl font-display font-black tracking-tight uppercase leading-none italic text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.65)] cursor-pointer select-none"
             >
               IRON HUB
             </motion.h1>
